@@ -1,0 +1,3 @@
+https://www.google.com
+https://www.github.com
+https://this-website-is-fake-for-testing.com

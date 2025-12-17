@@ -1,0 +1,24 @@
+name: Website Uptime Monitor
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # This allows you to run it manually for the teacher
+
+jobs:
+  monitor-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Pull code from GitHub
+        uses: actions/checkout@v3
+
+      - name: 2. Setup Python Environment
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: 3. Install Requirements
+        run: pip install requests
+
+      - name: 4. Run Monitoring Script
+        run: python monitor.py
